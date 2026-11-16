@@ -7,14 +7,28 @@ metadata:
 ---
 Callback URLs are there to inform you about important events happening on our system.
 
-An optional additional `callback_url` property is accepted for both [Add business item](ref:post_items) (**POST**) and [Add sale](ref:post_sales) (**POST**) endpoints.
+An optional additional `callback_url` property is accepted for the following endpoints:
+
+- [Add business item](ref:post_items) (**POST**)
+- <Anchor target="_blank" href="ref:post_sales">Add sale</Anchor> (**POST**)
+- <Anchor target="_blank" href="ref:post_sales-with-items">Add sale with item information</Anchor> (**POST**)
+- <Anchor target="_blank" href="https://ke.docs.digitax.tech/reference/post_credit-notes-express">Add express credit note</Anchor> (**POST**)
+- <Anchor target="_blank" href="https://ke.docs.digitax.tech/reference/post_credit-notes-with-barcode">Add credit note with item bar codes</Anchor> (**POST**)
+- <Anchor target="_blank" href="https://ke.docs.digitax.tech/reference/post_credit-notes">Add credit note</Anchor> (**POST**)
+
+<Callout icon="far fa-circle-info" theme="info">
+  ### Attempts
+
+  - Signed callbacks get up to 3 attempts, including when the receiver (your system) answers "401 Unauthorized" (HTTP client error response status code). Learn how DigiTax signs callbacks below.
+  - Unsigned callbacks get one attempt.
+</Callout>
 
 ## Scenarios
 
 We send the following callbacks:
 
 1. When an item has been synced to eTIMS, we send a POST request to the provided `callback_url`. The request body contains a `data` object with details about the synced item, and an `event` property with the value `item.sync`.
-2. When a sale/ credit note has been synced to eTIMS, we also send a POST request to the `callback_url`. The request body contains a `data` object with details about the synced sale, and an `event` property with the value `sale.sync`.
+2. When a sale/ credit note has been synced to eTIMS, we also send a POST request to the `callback_url`. The request body contains a `data` object with details about the synced sale/ credit note, and an `event` property with the value `sale.sync`.
 
 ## Structure and examples
 
@@ -78,3 +92,47 @@ We send the following callbacks:
      "event": "sale.sync"
    }
    ```
+
+## Signed callbacks
+
+A callback is signed only if the business has generated a webhook secret, under "Integrations -> Webhook secret" in the dashboard. Without one, callbacks go out unsigned.
+
+In your business, on the DigiTax dashboard, go to Integrations and click on "Webhook secret" then "Generate".
+
+
+<Image src="https://files.readme.io/d2aea7fdb2a506d7df3716ef84e5e614ee5435511ce46f5a645a4ffe7e11f4dd-Screenshot_20261113-1223132x.png" align="center" caption="Generating a webhook secret" />
+
+
+
+<Image src="https://files.readme.io/c8976fd45a8537183b59871770f551a44042a66e0ae2978aea2efdfc5d37e5dd-Screenshot_20261113-1223182x.png" align="center" caption="You can hide, copy, or &quot;Deactivate&quot; the key" />
+
+
+<br />
+
+### How DigiTax signs callbacks
+
+- Header: three headers are sent together:
+  - `webhook-id`: a unique message ID
+  - `webhook-timestamp`: Unix time in seconds
+  - `webhook-signature`: the signature, in the form v1,<base64>
+- Method: `HMAC-SHA256`, following the Standard Webhooks (Svix) format.<br />What is signed: the body plus the ID and timestamp, not the raw body alone. The exact string is {webhook-id}.{webhook-timestamp}.{raw body}.<br />Key: the secret looks like whsec\_<base64>. Remove the whsec\_ prefix and base64-decode the rest; those bytes are the HMAC key. Compare the result against the part of the header after v1,.
+
+Example (made-up secret, values checked):
+
+```text
+secret:            whsec_ZX•••••••••••••••••••••••••••••••••••••••••=
+webhook-id:        48213
+webhook-timestamp: 1763200000
+body:              {"data":{"digitax_id":"sale_123","queue_status":"completed"},"event":"sale.sync"}
+
+signed string:     48213.1763200000.{"data":{"digitax_id":"sale_123","queue_status":"completed"},"event":"sale.sync"}
+webhook-signature: v1,8LY3HzD+6WRaikpIFLe2kp/CdP+ZzrfPTlIPOdFWtcI=
+```
+
+The receiver must use the raw body bytes, not re-serialised JSON. Any Standard Webhooks or Svix library will verify it: new Webhook(secret).verify(rawBody, headers).
+
+You should reject timestamps more than about 5 minutes old!
+
+Remember, signing callbacks is opt-in.
+
+<br />
