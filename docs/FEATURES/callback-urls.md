@@ -107,8 +107,6 @@ In your business, on the DigiTax dashboard, go to Integrations and click on "Web
 <Image src="https://files.readme.io/c8976fd45a8537183b59871770f551a44042a66e0ae2978aea2efdfc5d37e5dd-Screenshot_20261113-1223182x.png" align="center" caption="You can hide, copy, or &quot;Deactivate&quot; the key" />
 
 
-<br />
-
 ### How DigiTax signs callbacks
 
 - Header: three headers are sent together:
