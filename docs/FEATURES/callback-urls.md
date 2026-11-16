@@ -95,7 +95,7 @@ We send the following callbacks:
 
 ## Signed callbacks
 
-A callback is signed only if the business has generated a webhook secret, under "Integrations -> Webhook secret" in the dashboard. Without one, callbacks go out unsigned.
+Signatures follow the <Anchor target="_blank" href="https://www.standardwebhooks.com/">Standard Webhooks spec</Anchor>. A callback is signed only if the business has generated a webhook secret, under "Integrations -> Webhook secret" in the dashboard. Without one, callbacks go out unsigned.
 
 In your business, on the DigiTax dashboard, go to Integrations and click on "Webhook secret" then "Generate".
 
