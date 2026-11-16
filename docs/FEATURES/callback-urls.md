@@ -112,8 +112,10 @@ In your business, on the DigiTax dashboard, go to Integrations and click on "Web
 - Header: three headers are sent together:
   - `webhook-id`: a unique message ID
   - `webhook-timestamp`: Unix time in seconds
-  - `webhook-signature`: the signature, in the form v1,<base64>
-- Method: `HMAC-SHA256`, following the Standard Webhooks (Svix) format.<br />What is signed: the body plus the ID and timestamp, not the raw body alone. The exact string is {webhook-id}.{webhook-timestamp}.{raw body}.<br />Key: the secret looks like whsec\_<base64>. Remove the whsec\_ prefix and base64-decode the rest; those bytes are the HMAC key. Compare the result against the part of the header after v1,.
+  - `webhook-signature`: the signature, in the form `v1,<base64>`
+- Method: `HMAC-SHA256`, following the Standard Webhooks (Svix) format.
+- What is signed: the body plus the ID and timestamp, not the raw body alone. The exact string is `{webhook-id}.{webhook-timestamp}.{raw body}`.
+Key: the secret looks like `whsec_<base64>`. Remove the `whsec_` prefix and base64-decode the rest; those bytes are the HMAC key. Compare the result against the part of the header after `v1,`.
 
 Example (made-up secret, values checked):
 
@@ -127,10 +129,8 @@ signed string:     48213.1763200000.{"data":{"digitax_id":"sale_123","queue_stat
 webhook-signature: v1,8LY3HzD+6WRaikpIFLe2kp/CdP+ZzrfPTlIPOdFWtcI=
 ```
 
-The receiver must use the raw body bytes, not re-serialised JSON. Any Standard Webhooks or Svix library will verify it: new Webhook(secret).verify(rawBody, headers).
+The receiver must use the raw body bytes, not re-serialised JSON. Any Standard Webhooks or Svix library will verify it: `new Webhook(secret).verify(rawBody, headers)`.
 
 You should reject timestamps more than about 5 minutes old!
 
 Remember, signing callbacks is opt-in.
-
-<br />
