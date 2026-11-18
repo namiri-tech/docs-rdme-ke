@@ -2,6 +2,7 @@
 title: Offline URLs
 deprecated: false
 hidden: false
+icon: far fa-link-broken
 metadata:
   robots: index
 ---
