@@ -12,7 +12,7 @@ To promptly update a customer or a business about a sale's progress, sync to KRA
 Meaning that when integrating, you can formulate a QR code immediately to mitigate the following scenarios where:
 
 * Your system is running offline
-* Your system has an intermittent connection to DigiTax API
+* Your system has an intermittent connection to the DigiTax API
 * There's extended downtime on eTIMS, and we have not resolved the transaction on the DigiTax API side
 
 ## Format
@@ -38,7 +38,8 @@ The business_id would be **`business_01KK0ZMC0XTYBXXPBS8BN3SDTA`** which:
 * is after the "_.../apps/_"
 * and has a prefix "business_"
 
-<Image align="center" src="https://files.readme.io/563e37eb0dc1527ab0c2f07417959dfab9d6862f5ac3986b939269f9e0d47a64-Screenshot_2026-03-10_at_12.32.062x.png" />
+
+<Image src="https://files.readme.io/9ee647cd5c1ead22063bec9021de9c1ad7efc6e94e0cca5a9b3b50d558f56ca6-Screenshot_20261118-1104362x.png" border={true} />
 
 ### via the DigiTax API
 
@@ -86,7 +87,7 @@ The `trader_invoice_number` is the alphanumeric identifier you generate or pick 
 If the transaction is complete, like the one above, you have a link to view the eTIMS verification.  
 URL of a complete transaction: \<[https://etims.ke/r/clno9s9zb02fqs601u5i79a06/v5241554](https://etims.ke/r/clno9s9zb02fqs601u5i79a06/v5241554)>
 
-See screenshot below.
+See the screenshot below.
 
 <Image align="center" src="https://files.readme.io/87e07673d0f2b2426654aec5614f93c8e2545772bc732a1e9137d215304d99e3-A2.png" />
 
@@ -94,13 +95,12 @@ See screenshot below.
 
 If the transaction is incomplete, like the one below, you do not get a link to view the eTIMS verification.
 
-* URL of a failed transaction: \<[https://etims.ke/r/clno9s9zb02fqs601u5i79a06/DR24251250](https://etims.ke/r/clno9s9zb02fqs601u5i79a06/DR24251250)>  
-  See screenshot below.
+* URL of a failed transaction: \<[https://etims.ke/r/clno9s9zb02fqs601u5i79a06/DR24251250](https://etims.ke/r/clno9s9zb02fqs601u5i79a06/DR24251250)><br />See the screenshot below.
 
-  <Image align="center" src="https://files.readme.io/d713084d262969c8556496da8e33fd854bdb140a6a0678429df14355661437c4-A3.png" />
-* URL of a submitted transaction: \<[https://etims.ke/r/clno9s9zb02fqs601u5i79a06/SL24-100-095834436](https://etims.ke/r/clno9s9zb02fqs601u5i79a06/SL24-100-095834436)>  
-  See screenshot below.
 
-  <Image align="center" src="https://files.readme.io/fad68e4f4debcb2f04208a6f5d60c2ff3e7e784764d4a45fb7e03506f9ccdd0f-A4.png" />
+  <Image src="https://files.readme.io/d713084d262969c8556496da8e33fd854bdb140a6a0678429df14355661437c4-A3.png" align="center" />
 
-<br />
+* URL of a submitted transaction: \<[https://etims.ke/r/clno9s9zb02fqs601u5i79a06/SL24-100-095834436](https://etims.ke/r/clno9s9zb02fqs601u5i79a06/SL24-100-095834436)><br />See the screenshot below.
+
+
+  <Image src="https://files.readme.io/fad68e4f4debcb2f04208a6f5d60c2ff3e7e784764d4a45fb7e03506f9ccdd0f-A4.png" align="center" />
