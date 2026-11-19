@@ -3,7 +3,7 @@ info:
   title: DigiTax Kenya API Endpoints
   description: DigiTax Kenya Public API
   version: '3'
-  termsOfService: https://digitax.tech/page/terms
+  termsOfService: https://digitax.tech/terms
   contact:
     name: DigiTax
     url: https://digitax.tech
@@ -373,7 +373,7 @@ paths:
                 phone:
                   type: string
                   description: The customer's phone number.
-                  example: 254712345678
+                  example: '+254712345678'
       responses:
         '201':
           description: Success
@@ -461,7 +461,7 @@ paths:
                   description: >-
                     The customer's phone number. Leave unset to keep the current
                     phone number.
-                  example: 254712345678
+                  example: '+254712345678'
       responses:
         '200':
           description: Success
@@ -716,7 +716,7 @@ paths:
                   description: >-
                     The date of the sale (YYYY-MM-DD). Dates after the current
                     UTC date are rejected.
-                  example: '2026-07-14'
+                  example: '2026-11-18'
                 customer_tin:
                   type: string
                   example: P123456789Y
@@ -772,7 +772,9 @@ paths:
                     This is not transmitted to KRA.
                 is_tax_exempt:
                   type: boolean
-                  description: Indicates whether the sale is tax-exempt.
+                  description: >-
+                    Indicates whether the sale is tax-exempt. The customer's PIN
+                    may be omitted for tax-exempt sales.
                   example: false
                 service_charge_rate:
                   type: number
@@ -872,7 +874,7 @@ paths:
             description: >-
               Start date (YYYY-MM-DD) - sales returned will be inclusive of this
               date
-            example: '2026-07-14'
+            example: '2026-11-18'
         - in: query
           name: end_date
           required: false
@@ -881,7 +883,7 @@ paths:
             description: >-
               End date (YYYY-MM-DD) - sales returned will be inclusive of this
               date
-            example: '2026-07-14'
+            example: '2026-11-18'
         - $ref: '#/components/parameters/Before'
         - $ref: '#/components/parameters/After'
         - $ref: '#/components/parameters/PageSize'
@@ -935,7 +937,7 @@ paths:
                   description: >-
                     The date of the sale (YYYY-MM-DD). Dates after the current
                     UTC date are rejected.
-                  example: '2026-07-14'
+                  example: '2026-11-18'
                 customer_tin:
                   type: string
                   example: P123456789Y
@@ -1018,7 +1020,9 @@ paths:
                     This is not transmitted to KRA.
                 is_tax_exempt:
                   type: boolean
-                  description: Indicates if the sale is tax-exempt.
+                  description: >-
+                    Indicates if the sale is tax-exempt. The customer's PIN may
+                    be omitted for tax-exempt sales.
                   example: false
                 items:
                   type: array
@@ -1168,7 +1172,7 @@ paths:
                   description: >-
                     The date of the return (YYYY-MM-DD). Future dates are
                     rejected.
-                  example: '2026-07-14'
+                  example: '2026-11-18'
                 sale_id:
                   type: string
                   example: sale_01HC3J1VVVM05YCTS61G7V3KC6
@@ -1241,7 +1245,7 @@ paths:
                   description: >-
                     The date of the return (YYYY-MM-DD). Future dates are
                     rejected.
-                  example: '2026-07-14'
+                  example: '2026-11-18'
                 sale_id:
                   type: string
                   example: sale_01HC3J1VVVM05YCTS61G7V3KC6
@@ -1376,7 +1380,7 @@ paths:
                   description: >-
                     The date of the return (YYYY-MM-DD). Future dates are
                     rejected.
-                  example: '2026-07-14'
+                  example: '2026-11-18'
                 sale_id:
                   type: string
                   example: sale_01HC3J1VVVM05YCTS61G7V3KC6
@@ -1435,9 +1439,10 @@ paths:
                         type: string
                         example: sale_item_01HC3J1VVVM05YCTS61G7V3KC6
                         description: >-
-                          The DigiTax-generated sale item ID for the item being
-                          credited. Only applicable if your business has the
-                          duplicate-service-item feature enabled.
+                          The DigiTax-generated sale item ID identifying which
+                          line of the original sale is being credited. Required
+                          on every item if your business has the duplicate item
+                          feature enabled.
                       quantity:
                         type: number
                         example: 1
@@ -1996,7 +2001,7 @@ paths:
                   description: >-
                     The date of sale (YYYY-MM-DD). Dates after the current UTC
                     date are rejected.
-                  example: '2026-07-14'
+                  example: '2026-11-18'
                 customer_tin:
                   type: string
                   description: The customer's tax identification number.
@@ -2204,7 +2209,7 @@ paths:
                   description: >-
                     The date of sale (YYYY-MM-DD). Dates after the current UTC
                     date are rejected.
-                  example: '2026-07-14'
+                  example: '2026-11-18'
                 customer_tin:
                   type: string
                   description: The tax identification number of the customer.
@@ -2361,7 +2366,7 @@ paths:
                   description: >-
                     The date of the return (YYYY-MM-DD). Future dates are
                     rejected.
-                  example: '2026-07-14'
+                  example: '2026-11-18'
                 sale_id:
                   type: string
                   description: The DigiTax ID of the original reverse invoice.
@@ -2485,7 +2490,7 @@ paths:
                   description: >-
                     The date of the return (YYYY-MM-DD). Future dates are
                     rejected.
-                  example: '2026-07-14'
+                  example: '2026-11-18'
                 sale_id:
                   type: string
                   description: The DigiTax ID of the original reverse invoice.
@@ -2625,7 +2630,7 @@ paths:
           schema:
             type: string
             format: date
-            example: '2026-07-14'
+            example: '2026-11-18'
         - in: query
           name: end_date
           required: true
@@ -2633,7 +2638,7 @@ paths:
           schema:
             type: string
             format: date
-            example: '2026-07-14'
+            example: '2026-11-18'
       responses:
         '200':
           description: Success
@@ -2818,7 +2823,7 @@ components:
         phone:
           type: string
           description: The customer's phone number.
-          example: 254712345678
+          example: '+254712345678'
         customer_tin:
           type: string
           description: The customer's Tax Identification Number (TIN).
@@ -3196,8 +3201,7 @@ components:
         etims_url:
           type: string
           description: The URL for viewing the receipt in the eTIMS.
-          example: >-
-            https://etims.kra.go.ke/common/link/etims/receipt/indexEtimsReceptData?{P053100692D+00+3JYZVPTPMYBGHG4A}
+          example: https://etims.kra.go.ke/common/link/etims/receipt/indexEtimsReceptData?{P053100692D+00+3JYZVPTPMYBGHG4A}
           format: url
         original_sale_id:
           type: string
@@ -3206,8 +3210,7 @@ components:
         offline_url:
           type: string
           description: The URL for accessing the sale receipt offline.
-          example: >-
-            https://receipt.dg.tax/r/business_01JGXVVP4Z3MWQBQ3XSCJ3S4JF/SAL25-204-145657411-MHARTQ
+          example: https://receipt.dg.tax/r/business_01JGXVVP4Z3MWQBQ3XSCJ3S4JF/SAL25-204-145657411-MHARTQ
           format: url
         status:
           type: string
@@ -3530,7 +3533,7 @@ components:
         date:
           type: string
           description: The document date (YYYY-MM-DD)
-          example: '2026-07-14'
+          example: '2026-11-18'
         time:
           type: string
           description: >-
@@ -3575,8 +3578,7 @@ components:
         etims_url:
           type: string
           description: The URL of the eTIMS receipt.
-          example: >-
-            https://etims.kra.go.ke/common/link/etims/receipt/indexEtimsReceptData?{P053100692D+00+3JYZVPTPMYBGHG4A}
+          example: https://etims.kra.go.ke/common/link/etims/receipt/indexEtimsReceptData?{P053100692D+00+3JYZVPTPMYBGHG4A}
         sales_tax_summary:
           type: object
           description: Taxable amounts, tax rates, and tax amounts grouped by tax category.
@@ -3672,8 +3674,7 @@ components:
         kra_receipt_url:
           type: string
           description: The URL of the KRA eTIMS receipt.
-          example: >-
-            https://etims.kra.go.ke/common/link/etims/receipt/indexEtimsReceptData?{P053100692D+00+3JYZVPTPMYBGHG4A}
+          example: https://etims.kra.go.ke/common/link/etims/receipt/indexEtimsReceptData?{P053100692D+00+3JYZVPTPMYBGHG4A}
         total:
           type: number
           description: The total amount of the sale.
@@ -3703,7 +3704,7 @@ components:
             phone:
               type: string
               description: The business's phone number.
-              example: 254712345678
+              example: '+254712345678'
             location:
               type: string
               description: The business's location.
@@ -3732,7 +3733,7 @@ components:
             phone:
               type: string
               description: The customer's phone number.
-              example: 254712345678
+              example: '+254712345678'
         items:
           type: array
           description: The list of items included in the sale.
