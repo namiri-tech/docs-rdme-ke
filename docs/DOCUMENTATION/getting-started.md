@@ -6,22 +6,21 @@ excerpt: >-
 hidden: false
 icon: 📖
 ---
-<Cards columns={2}>
+<Cards columns="2">
   <Card title="Navigation" icon="fa-compass">
     If you're new to the DigiTax Kenya API Hub, learn how to navigate our pages [here](https://ke.docs.digitax.tech/docs/how-to-use-this-site).
   </Card>
 
   <Card title="Support" icon="fa-question">
-    If you get stuck, or have questions, [email us](mailto:support@namiri.tech) OR\
-    Talk to us via the **DigiTax chat** on the bottom right of any page.
+    If you get stuck, or have questions, [email us](mailto:support@namiri.tech) OR<br />Talk to us via the **DigiTax chat** on the bottom right of any page.
   </Card>
 
   <Card title="KRA eTIMS integration with DigiTax" icon="fa-bars">
-    Explore this page and other detailed guide pages to gain understanding of the KRA eTIMS System and how DigiTax integration works.
+    Explore this page and other detailed guide pages to gain understanding of the KRA eTIMS system and how DigiTax integration works.
   </Card>
 
   <Card title="DigiTax Kenya API Reference" icon="fa-plug">
-    Get the pre-requisites, explore the API endpoints, and learn its feature set via our **interactive API reference** [here](https://ke.docs.digitax.tech/reference).
+    Get the prerequisites, explore the API endpoints, and learn its feature set via our **interactive API reference** [here](https://ke.docs.digitax.tech/reference).
   </Card>
 </Cards>
 
@@ -92,9 +91,9 @@ These include:
 - OpenAPI (formerly Swagger): An open-source standard that allows a standardized way to generate, document, and test our APIs.
 - Secure authentication with cryptographically signed JWTs (JSON Web Tokens)
 
-To use this API, you'll need access to DigiTax Dashboard environment to get an X-API-Key. Get in touch with [our team](mailto:support@namiri.tech).
+To use this API, you'll need access to the DigiTax Dashboard environment to get an X-API-Key.
 
-These are the steps required to get up and running - [Prerequisites of using the DigiTax API](doc:start-using-the-api#prerequisites)
+The steps required to get up and running are self-serve, review them at [Prerequisites of using the DigiTax API](doc:start-using-the-api#prerequisites)​
 
 ***
 
@@ -151,13 +150,9 @@ We invite you to use the **DigiTax Kenya API** to integrate your system with eTI
 To recap:
 
 - Explore our detailed guides to gain an understanding of DigiTax Kenya integration. Learn how to navigate them [here](doc:how-to-use-this-site)
-- Get the [Prerequisites for using DigiTax Kenya API](doc:start-using-the-api#prerequisites)
+- Get the [prerequisites for using DigiTax Kenya API](doc:start-using-the-api#prerequisites)
 - For support, [email us](mailto:support@namiri.tech) OR talk to us via the **DigiTax chat** on the bottom-right of any page
 
 Welcome to the Less Taxing solution - DigiTax.
 
-
-<Image src="https://files.readme.io/f982859d4fdca89de7d179a31795b159cb6c2e34a9a4dc578b85aba910daf13f-Full-Logo_Slogan_Colour.png" align="center" width="300px" />
-
-
-<br />
+<Image src="https://files.readme.io/81ec884d0df1ee66ab5911134ef667e62aff8055502335d24df10349b29460a2-Full-Logo_Mint.png" align="center" width="300px" />

@@ -5,6 +5,7 @@ excerpt: >-
   on their behalf, streamlining the billing process.
 deprecated: false
 hidden: false
+icon: far fa-arrow-u-turn-down-left
 metadata:
   robots: index
 ---
@@ -59,19 +60,17 @@ Below are the main endpoints to use:
 
 ### Reverse Invoicing Process in DigiTax Dashboard
 
-Below are the main steps after you navigate to the "Suppliers" tab of your business. This feature needs to be enabled beforehand.
+Below are the main steps after you navigate to the "Suppliers" module of your business. This feature needs to be enabled beforehand.
 
 1. Add a supplier providing the required fields: PIN, Name, and Phone number. Email address is optional.
 
-   <Image align="center" className="border" border={true} width="300px" src="https://files.readme.io/189591ecbb402ba8da95db2f03070c76ba9599a71dd2a69064247b477e40d3d7-CleanShot_2025-07-15_at_20.32.482x.png" />
-2. Once the supplier status is **Completed**, navigate to "Reverse Invoices" tab and create a reverse invoice.
+
+   <Image src="https://files.readme.io/04bb50877741476eaa70366a416991da177142792b519d6ac2ffc8ab25539a77-Screenshot_20261118-1114502x.png" framed={true} />
+
+2. Once the supplier status is **Completed**, navigate to the "Reverse Invoices" module and create a reverse invoice.
    1. Click "Add Reverse Invoice"
    2. Click on the field under **Items**, then "+ Create New Item" to enter your item details.
-
-      <Image align="center" className="border" border={true} width="450px" src="https://files.readme.io/92e8d29b9e197ff5ca7392733273127ee4671b26855fbccf3f0c4a4c479da36d-CleanShot_2025-07-15_at_21.30.042x.png" />
-   3. Once item is saved, select item, specify unit price and quantity, then click "+Add Item to Cart". Add more items, if applicable, then click "Continue"
-
-      <Image align="center" className="border" border={true} width="450px" src="https://files.readme.io/d996e89a9f59f0918b9e24590c90a7ec48e4db2f526a171770296bf72a51915e-CleanShot_2025-07-15_at_21.33.432x.png" />
+   3. Once an item is saved, select the item, specify the unit price and quantity, Add more items, if applicable, then click "Continue"
    4. Select Supplier and optionally fill the other fields before clicking "Continue". After confirming the details on the review screen, click "Save" to create the reverse invoice.
 
-      <Image align="center" className="border" border={true} width="450px" src="https://files.readme.io/5418f7cee7a486a8de69c7628a46f61f06f6eddc39ef7eef36f80685a0fa29d5-CleanShot_2025-07-15_at_21.33.232x.png" />
+![](https://files.readme.io/205b92a62d8332ac373d6d620fcf1f3eb7730f7e1ea764430665890a99555a9d-Screenshot_20261118-1117442x.png)
