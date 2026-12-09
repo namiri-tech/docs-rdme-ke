@@ -172,6 +172,7 @@
                   },
                   "customer_pin": {
                     "type": "string",
+                    "maxLength": 11,
                     "description": "Customer PIN",
                     "example": "P012345678P"
                   },
@@ -2040,6 +2041,7 @@
                 "properties": {
                   "customer_pin": {
                     "type": "string",
+                    "maxLength": 11,
                     "example": "P123456789P"
                   },
                   "customer_name": {
