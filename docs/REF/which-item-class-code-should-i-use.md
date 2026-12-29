@@ -80,9 +80,7 @@ Moreover, **eyeglass frames** are closer in definition to "Patient care and trea
 
 ### On the dashboard
 
-
-<Image src="https://files.readme.io/7db3c1f8446e54ba4c2363b377f9e0a6a8a9ade373a445ef79ec273a21ac0e5c-AA.png" align="center" />
-
+<Image src="https://files.readme.io/01be73aaa6858dbd01ae8cacbcd353dcc87d1a6c6d2fa4390cee39a94d19e409-Screenshot_2026-12-29_at_11.25.11.png" align="center" caption="Screenshot of the 'Create item' screen" framed={true} />
 
 ### On the API
 
